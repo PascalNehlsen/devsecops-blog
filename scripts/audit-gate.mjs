@@ -29,53 +29,21 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 const EXCEPTIONS = [
-  {
-    package: 'serialize-javascript',
-    // GitHub's dependency-review action needs the same exception expressed as
-    // an advisory id. Two gates disagreeing about one accepted risk is worse
-    // than either gate alone, so the id is recorded here and the check below
-    // verifies the workflow still carries it.
-    ghsa: 'GHSA-5c6j-r48x-rmvq',
-    expires: '2026-11-07',
-    reason:
-      'Reached only through copy-webpack-plugin and css-minimizer-webpack-plugin inside @docusaurus/bundler, i.e. at build time, serialising our own build output rather than untrusted input. The only remediation npm offers is downgrading @docusaurus/core to 3.5.2, which is a downgrade, not a fix. Revisit when Docusaurus ships a bundler release that bumps it.',
-  },
-  // image-size has two open high advisories and one package, so it takes two
-  // entries: the block below matches on package name, but the drift check
-  // pairs one GHSA per exception with allow-ghsas in security.yml.
-  {
-    package: 'image-size',
-    ghsa: 'GHSA-w3rx-r6r6-pgpr',
-    expires: '2026-11-07',
-    reason:
-      'Pulled by @docusaurus/mdx-loader to read image dimensions at build time, from the repo\'s own committed images, not from anything an attacker supplies. The ICNS parser DoS therefore has no reachable path. image-size 2.0.2 is the latest release and no version fixes it yet, so there is nothing to bump to. Revisit when image-size ships a patched release.',
-  },
-  {
-    package: 'image-size',
-    ghsa: 'GHSA-5p2g-fcmc-qvqq',
-    expires: '2026-11-07',
-    reason:
-      'Same package, same build-time-only reachability from our own images: the JXL/HEIF parser DoS has no untrusted-input path either, and no fixed release exists yet.',
-  },
-  {
-    package: 'http-cache-semantics',
-    ghsa: 'GHSA-ch52-4w7c-c8xp',
-    expires: '2026-11-07',
-    reason:
-      'Reached only through update-notifier, which @docusaurus/core uses to ask the npm registry for a newer version. The advisory is a shared cache serving one user\'s response to another; this runs on one machine for one user with no shared cache in between, so there is no second user to disclose to. 4.2.0 is the latest release and every version is affected. Revisit when a fix ships.',
-  },
-  // tinypool, like image-size, has two advisories and needs two entries.
+  // tinypool has two advisories and needs two entries: the block below matches
+  // on package name, but the drift check pairs one GHSA per exception with
+  // allow-ghsas in security.yml. Renewed on 2026-12-08: Docusaurus 3.10.2 is
+  // still the latest release and still declares tinypool ^1.0.2.
   {
     package: 'tinypool',
     ghsa: 'GHSA-5gmw-xhrv-c9v3',
-    expires: '2026-11-07',
+    expires: '2027-03-08',
     reason:
       'Never loaded. @docusaurus/core imports tinypool only inside its pooled SSG executor, which runs when future.faster.ssgWorkerThreads is set, and docusaurus.config.ts does not set it; a build with DOCUSAURUS_PERF_LOGGER=true shows SSG on the current thread. The fix exists only in tinypool 2.x while Docusaurus 3.10.2 declares ^1.0.2, and forcing a major into a code path we cannot exercise is a change we could not test. Turning on ssgWorkerThreads ends this exception. Revisit when Docusaurus moves to tinypool 2.',
   },
   {
     package: 'tinypool',
     ghsa: 'GHSA-85c8-ppgw-ccpr',
-    expires: '2026-11-07',
+    expires: '2027-03-08',
     reason:
       'Same package, same unreachable path. Even with the pool enabled, Docusaurus calls pool.run(task) without an options argument, which the advisory itself lists as not affected.',
   },
