@@ -62,9 +62,11 @@
     "overrides": {
       "cross-spawn@>=7 <8": "^7.1.2",
       "follow-redirects": "^1.16.3",
+      "http-cache-semantics@>=4 <5": "^4.3.0",
       "http-proxy-middleware@>=2 <3": "^2.0.12",
       "image-size@>=2 <3": "^2.0.3",
       "joi@>=17 <18": "^17.13.9",
+      "parse5@>=7 <8": "^8.1.1",
       "serialize-javascript": "^7.1.5",
       "webpack-dev-middleware@>=7 <8": "^7.4.6",
       "websocket-driver": "^0.8.3",
