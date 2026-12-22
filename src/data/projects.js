@@ -65,11 +65,12 @@ const projects = [
     category: 'product',
     featured: true,
     description:
-      'Multi-tenant SaaS for trade-fair construction scheduling. Deadlines are derived from the build date via reusable workflow blocks, so moving the date moves the whole chain. Secret scanning and dependency audit run pre-commit and in CI, not as advisory steps.',
+      'Multi-tenant SaaS for companies that build trade-fair stands. Every deadline follows from the setup date, so moving the date moves the whole chain. E-invoices are validated before they get a number and locked by database triggers afterwards, and Claude may read through an MCP server with its own OAuth.',
     impact: 'Live product',
-    tags: ['NestJS', 'TypeScript', 'PostgreSQL', 'Docker', 'Multi-Tenant'],
+    tags: ['NestJS', 'PostgreSQL', 'MCP', 'E-Invoicing', 'Multi-Tenant'],
     liveUrl: 'https://runnz.de',
     docsUrl: '/docs/projects/runnz',
+    blogUrl: '/blog/null-is-not-a-tenant',
   },
   {
     title: 'Emavi',
