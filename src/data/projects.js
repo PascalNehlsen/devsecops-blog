@@ -115,7 +115,6 @@ const projects = [
     }),
     tags: ['RAG', 'AWS Bedrock', 'Supabase', 'OpenTofu', 'LLM Eval'],
     githubUrl: 'https://github.com/PascalNehlsen/nblm-clone',
-    liveUrl: 'https://app.sec-nblm.dev',
     docsUrl: '/docs/projects/nblm-clone',
     blogUrl: '/blog/the-check-the-model-broke',
   },

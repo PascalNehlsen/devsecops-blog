@@ -11,7 +11,7 @@ image: /img/og/the-check-the-model-broke.png
 
 # My server checks every citation. The model broke the check three times.
 
-[nblm-clone](https://github.com/PascalNehlsen/nblm-clone) is a NotebookLM clone: upload sources, ask questions, get answers that cite the exact passage. It is [live](https://app.sec-nblm.dev), with a demo account that needs no sign-up. The app is the demo; the point is the platform around it, which the [project page](/docs/projects/nblm-clone) covers.
+[nblm-clone](https://github.com/PascalNehlsen/nblm-clone) is a NotebookLM clone: upload sources, ask questions, get answers that cite the exact passage. It was live when I wrote this and is no longer hosted. The app is the demo; the point is the platform around it, which the [project page](/docs/projects/nblm-clone) covers.
 
 One rule matters more than any other in it. An answer may only show a claim if the server has found the claim's quote, character for character, in a passage that was retrieved for this question. The model proposes citations. The server decides.
 

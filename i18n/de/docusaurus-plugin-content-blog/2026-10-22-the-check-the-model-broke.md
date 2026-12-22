@@ -11,7 +11,7 @@ image: /img/og/de/the-check-the-model-broke.png
 
 # Mein Server prüft jedes Zitat. Das Modell hat die Prüfung dreimal gebrochen.
 
-[nblm-clone](https://github.com/PascalNehlsen/nblm-clone) ist ein NotebookLM-Klon: Quellen hochladen, Fragen stellen, Antworten bekommen, die die genaue Fundstelle zitieren. Er ist [live](https://app.sec-nblm.dev), mit einem Demo-Konto ohne Anmeldung. Die App ist die Demo; worum es geht, ist die Plattform drumherum, und die beschreibt die [Projektseite](/docs/projects/nblm-clone).
+[nblm-clone](https://github.com/PascalNehlsen/nblm-clone) ist ein NotebookLM-Klon: Quellen hochladen, Fragen stellen, Antworten bekommen, die die genaue Fundstelle zitieren. Er war live, als ich das geschrieben habe, und wird nicht mehr gehostet. Die App ist die Demo; worum es geht, ist die Plattform drumherum, und die beschreibt die [Projektseite](/docs/projects/nblm-clone).
 
 Eine Regel ist darin wichtiger als jede andere. Eine Antwort darf eine Aussage nur zeigen, wenn der Server das Zitat dazu Zeichen für Zeichen in einer Passage gefunden hat, die für diese Frage abgerufen wurde. Das Modell schlägt Zitate vor. Der Server entscheidet.
 
