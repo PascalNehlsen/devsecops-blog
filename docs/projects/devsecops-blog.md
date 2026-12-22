@@ -109,11 +109,18 @@ counting the same advisory once per hoisted path.
 
 ### Secrets
 
-`detect-secrets` runs against a committed baseline over the full history,
-because a credential that was committed and then removed is still a leaked
-credential. Only new findings fail. The baseline currently holds six values,
-all of them example strings in documentation about secrets management, and
-each was read before being accepted rather than batch-approved.
+`detect-secrets-hook` checks every tracked file in CI against a committed
+baseline, and a finding that is not in it fails the job. The baseline holds six
+values: three example credentials from the [chatbot docs](/docs/projects/chatbot),
+once per language. Each was read before being accepted rather than
+batch-approved.
+
+The job reads the files as they are now, not the history. A credential that was
+committed and removed again would get past it, and it would still be leaked.
+Until December 2026 this page said the job covered the history; it never did. I
+have scanned every commit once by hand since, with gitleaks on 23 December 2026:
+hashes from the baseline file and one invented key in an old Docker post,
+nothing real.
 
 ## Fonts, search, and the CSP
 
