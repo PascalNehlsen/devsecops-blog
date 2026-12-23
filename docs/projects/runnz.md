@@ -162,19 +162,20 @@ sentences against the code, four did not hold, and one promise was still open.
   Four routes did not. On 23 others an account without a company made the
   filter disappear. Both are fixed, [the article](/blog/null-is-not-a-tenant)
   has the measurement.
-- **A secret scan "so only new findings fail".** Nothing can fail there. The
-  step runs `detect-secrets scan --baseline`, which adds what it finds to the
-  baseline and exits with 0. I ran it on a copy with planted fake keys: exit
-  code 0, and the keys were in the baseline. The command that blocks is
-  `detect-secrets-hook`. Still open.
+- **A secret scan "so only new findings fail".** Nothing could fail there. The
+  step ran `detect-secrets scan --baseline`, which adds what it finds to the
+  baseline and exits with 0. It was green 452 times. Since 23 December it runs
+  `detect-secrets-hook`, which blocks. The story is in
+  [its own article](/blog/the-scan-that-could-not-fail).
 - **"A credential has to get past a hook that runs on the developer's
   machine."** The hook is configured in the repository. On my own machine it
   was not installed.
 - **"GitHub's dependency review on pull requests."** It needs GitHub's paid
   security licence on private repositories, so it has been skipped on every
   run since June.
-- **"A one-word fix"** for the audit step that is called "HIGH+" and only
-  fails on critical. That was true in August. It is still not done.
+- **"A one-word fix"** for the audit step that was called "HIGH+" and only
+  failed on critical. That was true in August, and it took until 23 December.
+  Now it fails on high.
 
 ## Measured
 
@@ -214,9 +215,11 @@ Actions, with staging and production as separate deployments.
 
 - **No row-level security yet.** The separation between companies is
   application code, central now, but still code.
-- **The pipeline is weaker than the product.** Besides the points above, the
-  backend's unit tests run on my machine and not in the pipeline, and a
-  deployment does not wait for the tests.
+- **The pipeline still has gaps.** Since 23 December it runs the backend's unit
+  tests too, and a deployment waits until the checks on the merged pull request
+  were green; a deployment started by hand skips that. Still open: the actions
+  are pinned to tags and not to commits, and the secret scan does not look into
+  the history.
 - **Version 2 is new.** The flow above ran with invented data. On the live
   system no invoice has been finalised yet, the bank connection is tested
   against a stand-in, and no tax adviser has imported a DATEV export.

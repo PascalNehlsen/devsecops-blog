@@ -165,7 +165,7 @@ Hinter allen dreien steckt dieselbe Entscheidung: eine Schnittstelle, die ein Ob
 - **Runnz hat noch keine Row-Level Security.** Die Isolation bleibt Anwendungscode. Sie sitzt jetzt an einer zentralen Stelle, aber eine rohe SQL-Abfrage ohne Filter hält nichts von dem auf, was hier steht.
 - **`undefined` wird weiter ignoriert**, mit Absicht: Optionale Filter werden an vielen Stellen als `undefined` übergeben. Eine Sitzung ohne Firma lehnt der Interceptor in jedem Fall ab. Übrig bleibt Code, der die falsche Variable übergibt.
 - **Der Session-Typ sagt immer noch `string`.** In der aktuellen Fassung kostet die Wahrheit 299 Fehler in 31 Dateien. Im September wären es 60 gewesen.
-- **Die Tests für den Interceptor sind Unit-Tests, und die Pipeline führt die Unit-Tests des Backends noch nicht aus.** Den Test mit den zwei Firmen führt sie aus, weiterhin ohne dritte Identität.
+- **Der Isolationstest in der Pipeline kennt weiterhin zwei Firmen und keine dritte Identität.** Den Interceptor selbst decken Unit-Tests ab, und die laufen seit dem 23. Dezember in der Pipeline.
 
 ## Umfang
 

@@ -165,7 +165,7 @@ Behind all three is the same decision: an API that takes an object and reads a m
 - **Runnz has no row-level security yet.** Isolation is still application code. It is central now, but a raw SQL query without a filter is stopped by nothing described here.
 - **`undefined` is still ignored**, on purpose: optional filters are passed as `undefined` in many places. A session without a company is refused by the interceptor either way, so what remains is code that hands over the wrong variable.
 - **The session type still says `string`.** In the current version the truth costs 299 errors in 31 files. In September it would have been 60.
-- **The tests for the interceptor are unit tests, and the pipeline does not run the backend's unit tests yet.** It does run the test with the two companies, still without a third identity.
+- **The isolation test in the pipeline still knows two companies and no third identity.** The interceptor itself is covered by unit tests, which the pipeline runs since 23 December.
 
 ## Scope
 
