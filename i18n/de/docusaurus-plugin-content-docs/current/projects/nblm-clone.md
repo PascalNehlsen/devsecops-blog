@@ -13,11 +13,10 @@ keywords: [rag, citations, llm security, llm evaluation, aws bedrock, opentofu, 
 die die genaue Fundstelle zitieren.** Die App ist die Demo. Worum es geht, ist
 die Plattform drumherum.
 
-:::info[Status · live, öffentliches Repository]
-[app.sec-nblm.dev](https://app.sec-nblm.dev), mit „Demo starten" auf der
-Login-Seite: ein anonymes Konto mit einer Kopie eines Demo-Notebooks, ohne
-Anmeldung, nach 24 Stunden gelöscht. Code, 26 Entscheidungsdatensätze,
-Runbooks und ein Postmortem unter
+:::info[Status · nicht mehr live, öffentliches Repository]
+Die App wird nicht mehr gehostet, es gibt also keine Demo zu verlinken. Diese
+Seite beschreibt sie, wie sie lief, die Screenshots ebenso. Code, 26
+Entscheidungsdatensätze, Runbooks und ein Postmortem stehen unter
 [github.com/PascalNehlsen/nblm-clone](https://github.com/PascalNehlsen/nblm-clone).
 Der Artikel
 [Mein Server prüft jedes Zitat. Das Modell hat die Prüfung dreimal gebrochen.](/blog/the-check-the-model-broke)

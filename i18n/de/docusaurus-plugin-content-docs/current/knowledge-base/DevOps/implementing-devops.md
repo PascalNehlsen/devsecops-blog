@@ -141,6 +141,6 @@ Wenn DevSecOps-Praxis an der 12-Factor-App-Methodik ausgerichtet wird, entstehen
 - [The Twelve-Factor App](https://12factor.net/)
 - [OWASP DevSecOps Guide](https://owasp.org/www-project-devsecops-guideline/)
 - [NIST Cybersecurity Framework](https://www.nist.gov/cyberframework)
-- [DevOps Handbook](https://itrevolution.com/book/devops-handbook/)
+- [DevOps Handbook](https://itrevolution.com/product/the-devops-handbook-second-edition/)
 
 ---

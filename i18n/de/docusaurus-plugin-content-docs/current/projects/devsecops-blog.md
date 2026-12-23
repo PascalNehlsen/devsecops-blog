@@ -114,12 +114,18 @@ großzügiger wäre. npm hat dasselbe Advisory einmal pro gehobenem Pfad gezähl
 
 ### Secrets
 
-`detect-secrets` läuft gegen eine committete Baseline über die vollständige
-Historie, denn ein Credential, das committet und dann entfernt wurde, ist
-trotzdem geleakt. Nur neue Findings schlagen fehl. Die Baseline enthält
-derzeit sechs Werte, alle Beispielstrings aus Dokumentation über
-Secrets-Verwaltung, und jeder wurde gelesen, bevor er akzeptiert wurde, statt
-sie im Block abzunicken.
+`detect-secrets-hook` prüft in der CI jede versionierte Datei gegen eine
+committete Baseline, und ein Fund, der dort nicht steht, lässt den Job
+fehlschlagen. Die Baseline enthält sechs Werte: drei Beispiel-Zugangsdaten aus
+der [Chatbot-Dokumentation](/docs/projects/chatbot), einmal je Sprache. Jeder
+wurde gelesen, bevor er akzeptiert wurde, statt sie im Block abzunicken.
+
+Der Job liest die Dateien, wie sie jetzt sind, nicht die Historie. Ein
+Credential, das committet und wieder entfernt wurde, käme an ihm vorbei und wäre
+trotzdem geleakt. Bis Dezember 2026 stand hier, der Job decke die Historie ab;
+das hat er nie. Alle Commits habe ich seitdem einmal von Hand geprüft, mit
+gitleaks am 23. Dezember 2026: Hashes aus der Baseline-Datei und ein erfundener
+Schlüssel in einem alten Docker-Artikel, nichts Echtes.
 
 ## Schriften, Suche und die CSP
 
