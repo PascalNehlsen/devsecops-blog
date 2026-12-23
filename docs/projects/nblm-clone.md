@@ -12,10 +12,10 @@ keywords: [rag, citations, llm security, llm evaluation, aws bedrock, opentofu, 
 **A NotebookLM clone: upload sources, ask questions, get answers that cite the
 exact passage.** The app is the demo. The point is the platform around it.
 
-:::info[Status · live, public repository]
-[app.sec-nblm.dev](https://app.sec-nblm.dev), with "Demo starten" on the login
-page: an anonymous account with a copy of a demo notebook, no sign-up, deleted
-after 24 hours. Code, 26 decision records, runbooks and a postmortem at
+:::info[Status · no longer live, public repository]
+The app is no longer hosted, so there is no demo to link to. This page
+describes it as it ran, and so do the screenshots. Code, 26 decision records,
+runbooks and a postmortem are at
 [github.com/PascalNehlsen/nblm-clone](https://github.com/PascalNehlsen/nblm-clone).
 The article
 [My server checks every citation. The model broke the check three times.](/blog/the-check-the-model-broke)

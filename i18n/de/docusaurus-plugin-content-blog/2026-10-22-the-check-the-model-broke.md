@@ -11,7 +11,7 @@ image: /img/og/de/the-check-the-model-broke.png
 
 # Mein Server prüft jedes Zitat. Das Modell hat die Prüfung dreimal gebrochen.
 
-[nblm-clone](https://github.com/PascalNehlsen/nblm-clone) ist ein NotebookLM-Klon: Quellen hochladen, Fragen stellen, Antworten bekommen, die die genaue Fundstelle zitieren. Er ist [live](https://app.sec-nblm.dev), mit einem Demo-Konto ohne Anmeldung. Die App ist die Demo; worum es geht, ist die Plattform drumherum, und die beschreibt die [Projektseite](/docs/projects/nblm-clone).
+[nblm-clone](https://github.com/PascalNehlsen/nblm-clone) ist ein NotebookLM-Klon: Quellen hochladen, Fragen stellen, Antworten bekommen, die die genaue Fundstelle zitieren. Er war live, als ich das geschrieben habe, und wird nicht mehr gehostet. Die App ist die Demo; worum es geht, ist die Plattform drumherum, und die beschreibt die [Projektseite](/docs/projects/nblm-clone).
 
 Eine Regel ist darin wichtiger als jede andere. Eine Antwort darf eine Aussage nur zeigen, wenn der Server das Zitat dazu Zeichen für Zeichen in einer Passage gefunden hat, die für diese Frage abgerufen wurde. Das Modell schlägt Zitate vor. Der Server entscheidet.
 
@@ -109,4 +109,4 @@ Keiner der drei Brüche wäre damals von einem dieser Gates gefunden worden. Den
 
 ## Umfang
 
-Das Repository ist [öffentlich](https://github.com/PascalNehlsen/nblm-clone), ebenso die Entscheidungsdatensätze hinter jedem Fix: [0011](https://github.com/PascalNehlsen/nblm-clone/blob/main/docs/adr/0011-chat-with-checked-citations.md) (die Prüfung), [0016](https://github.com/PascalNehlsen/nblm-clone/blob/main/docs/adr/0016-normalized-citation-matching.md) (das Angleichen), [0018](https://github.com/PascalNehlsen/nblm-clone/blob/main/docs/adr/0018-echoed-source-blocks.md) (die Echos), [0019](https://github.com/PascalNehlsen/nblm-clone/blob/main/docs/adr/0019-eval-scores-visible-text.md) (was die Eval bewertet) und [0026](https://github.com/PascalNehlsen/nblm-clone/blob/main/docs/adr/0026-ungrounded-answer-notice.md) (der zweite Satz). Die [Live-Demo](https://app.sec-nblm.dev) legt ein anonymes Konto mit einer Kopie eines Demo-Notebooks an und löscht es nach 24 Stunden.
+Das Repository ist [öffentlich](https://github.com/PascalNehlsen/nblm-clone), ebenso die Entscheidungsdatensätze hinter jedem Fix: [0011](https://github.com/PascalNehlsen/nblm-clone/blob/main/docs/adr/0011-chat-with-checked-citations.md) (die Prüfung), [0016](https://github.com/PascalNehlsen/nblm-clone/blob/main/docs/adr/0016-normalized-citation-matching.md) (das Angleichen), [0018](https://github.com/PascalNehlsen/nblm-clone/blob/main/docs/adr/0018-echoed-source-blocks.md) (die Echos), [0019](https://github.com/PascalNehlsen/nblm-clone/blob/main/docs/adr/0019-eval-scores-visible-text.md) (was die Eval bewertet) und [0026](https://github.com/PascalNehlsen/nblm-clone/blob/main/docs/adr/0026-ungrounded-answer-notice.md) (der zweite Satz).

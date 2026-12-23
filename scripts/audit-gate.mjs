@@ -47,6 +47,22 @@ const EXCEPTIONS = [
     reason:
       'Same package, same unreachable path. Even with the pool enabled, Docusaurus calls pool.run(task) without an options argument, which the advisory itself lists as not affected.',
   },
+  // domutils, added on 2026-12-23, same expiry as tinypool so both are re-read
+  // together. An override to 4.1.2 was tried: the build fails.
+  {
+    package: 'domutils',
+    ghsa: 'GHSA-42h4-gpjh-8xhf',
+    expires: '2027-03-08',
+    reason:
+      'Denial of service through deeply nested or wide documents. In our build domutils only reads HTML, CSS and SVG that comes from this repository, through cheerio (search index, feeds), svgo and pretty-error, so there is no untrusted document. The fix exists only in domutils 4.1, which css-select 5 cannot use: with an override the build stops with "adapter.isTag is not a function". Revisit when cheerio and css-select move to domutils 4.',
+  },
+  {
+    package: 'domutils',
+    ghsa: 'GHSA-67qx-9g9r-35qr',
+    expires: '2027-03-08',
+    reason:
+      'Same package, same trusted input. The flaw is in getFeed(), which parses RSS and Atom documents; this build writes feeds and does not parse any.',
+  },
 ];
 
 function audit() {
