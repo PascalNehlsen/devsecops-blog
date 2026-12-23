@@ -168,21 +168,21 @@ noch offen.
   darauf."** Vier Routen taten das nicht. Bei 23 weiteren hat ein Konto ohne
   Firma den Filter verschwinden lassen. Beides ist behoben, die Messung steht
   im [Artikel](/blog/null-is-not-a-tenant).
-- **Ein Secret-Scan, „sodass nur neue Findings fehlschlagen".** Dort kann
-  nichts fehlschlagen. Der Schritt führt `detect-secrets scan --baseline` aus,
-  und das trägt neue Funde in die Baseline ein und endet mit 0. Ich habe es auf
-  einer Kopie mit erfundenen Schlüsseln ausprobiert: Exit-Code 0, und die
-  Schlüssel standen in der Baseline. Der Befehl, der blockiert, heißt
-  `detect-secrets-hook`. Noch offen.
+- **Ein Secret-Scan, „sodass nur neue Findings fehlschlagen".** Dort konnte
+  nichts fehlschlagen. Der Schritt führte `detect-secrets scan --baseline` aus,
+  und das trägt neue Funde in die Baseline ein und endet mit 0. Er war 452-mal
+  grün. Seit dem 23. Dezember läuft `detect-secrets-hook`, und der blockiert.
+  Die Geschichte steht in einem
+  [eigenen Artikel](/blog/the-scan-that-could-not-fail).
 - **„Ein Credential muss erst an einem Hook auf der Entwicklermaschine
   vorbei."** Der Hook ist im Repository eingerichtet. Auf meinem eigenen Rechner
   war er nicht installiert.
 - **„GitHubs Dependency Review bei Pull Requests."** Bei privaten Repositories
   braucht das GitHubs kostenpflichtige Security-Lizenz, deshalb wird es seit
   Juni bei jedem Lauf übersprungen.
-- **„Eine Ein-Wort-Korrektur"** für den Audit-Schritt, der „HIGH+" heißt und nur
-  bei critical fehlschlägt. Das stimmte im August. Erledigt ist es immer noch
-  nicht.
+- **„Eine Ein-Wort-Korrektur"** für den Audit-Schritt, der „HIGH+" hieß und nur
+  bei critical fehlschlug. Das stimmte im August, und es hat bis zum
+  23. Dezember gedauert. Jetzt schlägt er ab high fehl.
 
 ## Gemessen
 
@@ -223,9 +223,11 @@ Staging und Produktion als getrennte Deployments.
 
 - **Noch keine Row-Level Security.** Die Trennung zwischen den Firmen ist
   Anwendungscode, inzwischen an einer zentralen Stelle, aber eben Code.
-- **Die Pipeline ist schwächer als das Produkt.** Zu den Punkten oben kommt: Die
-  Unit-Tests des Backends laufen auf meinem Rechner und nicht in der Pipeline,
-  und ein Deployment wartet nicht auf die Tests.
+- **Die Pipeline hat noch Lücken.** Seit dem 23. Dezember führt sie auch die
+  Unit-Tests des Backends aus, und ein Deployment wartet, bis die Checks am
+  gemergten Pull Request grün waren; ein von Hand gestartetes überspringt das.
+  Noch offen: Die Actions sind auf Tags festgelegt und nicht auf Commits, und
+  der Secret-Scan schaut nicht in die Historie.
 - **Version 2 ist neu.** Der Ablauf oben lief mit erfundenen Daten. Auf dem
   Live-System wurde noch keine Rechnung festgeschrieben, die Bankanbindung ist
   gegen einen Platzhalter getestet, und noch keine Steuerberatung hat einen
